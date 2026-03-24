@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - MFU Vote System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-pattern {
+            background-color: #F8F9FD;
+            background-image: radial-gradient(#9A4D40 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            background-opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen flex items-center justify-center p-6">
+
+    <div class="w-full max-w-md">
+        <!-- Logo Section -->
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-white rounded-[2rem] shadow-xl mb-6 border border-gray-50">
+                <i data-lucide="user-plus" class="w-10 h-10 text-[#9A4D40]"></i>
+            </div>
+            <h1 class="text-3xl font-black text-gray-900 tracking-tight uppercase">User Registration</h1>
+            <p class="text-gray-400 font-bold text-xs uppercase tracking-[0.2em] mt-2">MFU Vote System</p>
+        </div>
+
+        <!-- Step 1: Enter Key -->
+        <div id="step-key" class="bg-white rounded-[2.5rem] p-10 shadow-2xl shadow-orange-900/5 border border-gray-50 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div class="space-y-2">
+                <h2 class="text-xl font-black text-gray-800 uppercase tracking-tight">Enter Registration Key</h2>
+                <p class="text-sm text-gray-400 font-medium leading-relaxed">Please enter the registration key provided by the administrator to proceed.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="relative">
+                    <i data-lucide="key" class="w-5 h-5 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="reg-key" placeholder="ENTER KEY CODE" class="w-full pl-14 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#9A4D40]/10 transition-all text-lg font-black tracking-widest placeholder:text-gray-300 uppercase">
+                </div>
+                <div class="pt-4 flex flex-col gap-4">
+                    <button onclick="verifyKey()" class="w-full bg-[#9A4D40] text-white py-4 rounded-2xl font-black text-sm hover:bg-[#853d32] transition-all shadow-xl shadow-orange-900/20 active:scale-[0.98] uppercase tracking-widest">
+                        Verify Key
+                    </button>
+                    <a href="/" class="w-full bg-gray-50 text-gray-400 py-4 rounded-2xl font-black text-xs hover:bg-gray-100 hover:text-gray-600 transition-all text-center uppercase tracking-widest">
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Registration Form -->
+        <div id="step-form" class="hidden bg-white rounded-[2.5rem] p-10 shadow-2xl shadow-orange-900/5 border border-gray-50 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div class="space-y-2">
+                <div class="flex items-center gap-3">
+                    <span id="user-type-badge" class="px-3 py-1 bg-orange-50 text-[#9A4D40] text-[10px] font-black rounded-full uppercase tracking-widest">Voter</span>
+                    <h2 class="text-xl font-black text-gray-800 uppercase tracking-tight">Create Account</h2>
+                </div>
+                <p class="text-sm text-gray-400 font-medium leading-relaxed">Complete your profile to finish registration.</p>
+            </div>
+
+            <form id="registration-form" onsubmit="handleRegister(event)" class="space-y-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-2 ml-1">Full Name</label>
+                        <div class="relative">
+                            <i data-lucide="user" class="w-5 h-5 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="reg-name" required placeholder="Enter your full name" class="w-full pl-14 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#9A4D40]/10 transition-all text-sm font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-2 ml-1">Username</label>
+                        <div class="relative">
+                            <i data-lucide="at-sign" class="w-5 h-5 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="reg-username" required placeholder="Create a username" class="w-full pl-14 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#9A4D40]/10 transition-all text-sm font-bold">
+                        </div>
+                    </div>
+                    <div id="id-container">
+                        <label id="id-label" class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-2 ml-1">Citizen ID</label>
+                        <div class="relative">
+                            <i data-lucide="credit-card" class="w-5 h-5 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="reg-id" required placeholder="Enter your Citizen ID" class="w-full pl-14 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#9A4D40]/10 transition-all text-sm font-bold">
+                        </div>
+                    </div>
+                    <div id="laser-id-container">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-2 ml-1">Laser ID</label>
+                        <div class="relative">
+                            <i data-lucide="fingerprint" class="w-5 h-5 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="reg-laser-id" required placeholder="Enter your Laser ID" class="w-full pl-14 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#9A4D40]/10 transition-all text-sm font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-2 ml-1">Password</label>
+                        <div class="relative">
+                            <i data-lucide="lock" class="w-5 h-5 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2"></i>
+                            <input type="password" id="reg-password" required placeholder="Create a password" class="w-full pl-14 pr-6 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:ring-4 focus:ring-[#9A4D40]/10 transition-all text-sm font-bold">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex flex-col gap-4">
+                    <button type="submit" class="w-full bg-[#9A4D40] text-white py-4 rounded-2xl font-black text-sm hover:bg-[#853d32] transition-all shadow-xl shadow-orange-900/20 active:scale-[0.98] uppercase tracking-widest">
+                        Complete Registration
+                    </button>
+                    <a href="/" class="w-full bg-gray-50 text-gray-400 py-4 rounded-2xl font-black text-xs hover:bg-gray-100 hover:text-gray-600 transition-all text-center uppercase tracking-widest">
+                        Back to Home
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/assets/js/common.js"></script>
+    <script src="/register/js/register.js"></script>
+</body>
+</html>
